@@ -345,7 +345,27 @@ document.addEventListener('DOMContentLoaded', () => {
     updateYear();
     initScrollAnimations();
     initModalEvents();
+    initScrollHint();
 });
+
+/* ===== Scroll Hint ===== */
+function initScrollHint() {
+    const hint = document.getElementById('scroll-hint');
+    const grid = document.getElementById('portfolio-grid');
+
+    // Hide once the bottom of the last card row is on screen.
+    const update = () => {
+        const moreBelow = grid.getBoundingClientRect().bottom > window.innerHeight + 20;
+        hint.classList.toggle('visible', moreBelow);
+    };
+
+    hint.addEventListener('click', () => {
+        window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' });
+    });
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+}
 
 /* ===== Render Portfolio ===== */
 function renderPortfolio() {

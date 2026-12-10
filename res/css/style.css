@@ -575,6 +575,48 @@ body {
     background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
 }
 
+/* ===== Scroll Hint ===== */
+.scroll-hint {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    z-index: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #fff;
+    background: rgba(19, 19, 26, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 30px var(--accent-glow);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 20px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, background var(--transition);
+}
+
+.scroll-hint.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.scroll-hint:hover { background: var(--accent-glow); }
+
+.scroll-hint i { animation: bounce 1.6s ease-in-out infinite; }
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(-2px); }
+    50% { transform: translateY(3px); }
+}
+
 /* ===== Scroll Animations ===== */
 .fade-in {
     opacity: 0;
